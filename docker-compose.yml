@@ -1,0 +1,11 @@
+services:
+  backend:
+      build: ./backend_dx_to_pico
+      # image: dx_to_pico-backend
+      ports:
+          - "5000:5000"
+      volumes:
+          - ./backend_dx_to_pico:/app
+      restart: on-failure
+      environment:
+          - TZ=Asia/Bangkok # ตั้งค่า timezone ให้ตรงกับเวลาประเทศไทย
